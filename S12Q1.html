@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Employee Details</title>
+    <!-- Include AngularJS from CDN -->
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+    <style>
+        table,
+        th,
+        td {
+            border: 1px solid black;
+            border-collapse: collapse;
+            padding: 10px;
+        }
+
+        th {
+            text-align: left;
+        }
+    </style>
+</head>
+
+<body ng-app="employeeApp" ng-controller="employeeController">
+    <h2>Employee Details</h2>
+    <!-- Table to display employee details -->
+    <table>
+        <thead>
+            <tr>
+                <th>Employee ID</th>
+                <th>Employee Name</th>
+                <th>Pin Code</th>
+                <th>Address</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr ng-repeat="employee in employees">
+                <td>{{ employee.id }}</td>
+                <td>{{ employee.name }}</td>
+                <td>{{ employee.pinCode }}</td>
+                <td>{{ employee.address }}</td>
+            </tr>
+        </tbody>
+    </table>
+    <script>
+        // AngularJS application
+        var app = angular.module('employeeApp', []);
+        // AngularJS Controller
+        app.controller('employeeController', function ($scope) {
+            // Array of employee details
+            $scope.employees = [
+                { id: 'E001', name: 'Alice', pinCode: '12345', address: '123 Elm Street' },
+                { id: 'E002', name: 'Bob', pinCode: '23456', address: '456 Oak Avenue' },
+                { id: 'E003', name: 'Charlie', pinCode: '34567', address: '789 Pine Road' },
+                { id: 'E004', name: 'David', pinCode: '45678', address: '101 Maple Blvd' },
+                { id: 'E005', name: 'Eva', pinCode: '56789', address: '202 Birch Lane' }
+            ];
+        });
+    </script>
+</body>
+
+</html>

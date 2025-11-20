@@ -1,0 +1,43 @@
+npm install -g @angular/cli
+
+ng new input-display-demo
+cd input-display-demo
+
+ng generate component StudentList
+
+// student-list.component.ts
+import { Component } from '@angular/core';
+@Component({
+selector: 'app-student-list',
+templateUrl: './student-list.component.html',
+styleUrls: ['./student-list.component.css']
+})
+export class StudentListComponent {
+// Sample student data
+students = [
+{ id: 1, name: 'Alice', score: 90 },
+{ id: 2, name: 'Bob', score: 70 },
+{ id: 3, name: 'Charlie', score: 85 },
+{ id: 4, name: 'David', score: 88 }
+];
+// Filter and map to get the names of students who scored 85 or more
+topStudents = this.students
+.filter(student => student.score >= 85)
+.map(student => student.name);
+}
+
+html
+Copy code
+<!-- student-list.component.html -->
+<div>
+<h3>Students who scored 85% or higher:</h3>
+<ul>
+<li *ngFor="let studentName of topStudents">{{ studentName }}</li>
+</ul>
+</div>
+
+html
+Copy code
+<!-- app.component.html -->
+<app-student-list></app-student-list>
+

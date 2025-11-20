@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en" ng-app="myApp">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AngularJS ng-repeat Example</title>
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+</head>
+
+<body>
+    <div ng-controller="BankController">
+        <h2>Bank Details</h2>
+        <!-- Table to display bank details using ng-repeat -->
+        <table border="1">
+            <thead>
+                <tr>
+                    <th>Bank Name</th>
+                    <th>MICR Code</th>
+                    <th>IFSC Code</th>
+                    <th>Address</th>
+                </tr>
+            </thead>
+            <tbody>
+                <!-- Using ng-repeat to iterate over the 'banks' array -->
+                <tr ng-repeat="bank in banks">
+                    <td>{{bank.name}}</td>
+                    <td>{{bank.micrCode}}</td>
+                    <td>{{bank.ifscCode}}</td>
+                    <td>{{bank.address}}</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+    <script>
+        // Define AngularJS module and controller
+        var app = angular.module('myApp', []);
+        app.controller('BankController', function ($scope) {
+            // Data for banks
+            $scope.banks = [
+                {
+                    name: 'ABC Bank', micrCode: '123456789', ifscCode: 'ABC123', address:
+                        '123 Main St, City A'
+                },
+                {
+                    name: 'XYZ Bank', micrCode: '987654321', ifscCode: 'XYZ987', address:
+                        '456 Second St, City B'
+                },
+                {
+                    name: 'LMN Bank', micrCode: '112233445', ifscCode: 'LMN456', address:
+                        '789 Third St, City C'
+                },
+                {
+                    name: 'PQR Bank', micrCode: '998877665', ifscCode: 'PQR321', address:
+                        '101 First St, City D'
+                }
+            ];
+        });
+    </script>
+</body>
+
+</html>

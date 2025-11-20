@@ -1,0 +1,32 @@
+npm install -g @angular/cli
+
+ng new input-display-demo
+cd input-display-demo
+
+ng generate component input-display
+
+input-display.component.ts
+     
+     import { Component } from '@angular/core';
+
+    @Component({
+    selector: 'app-input-display',
+    templateUrl: './input-display.component.html',
+    styleUrls: ['./input-display.component.css']
+    })
+    export class InputDisplayComponent {
+    // Define a property to hold the input data
+    inputData: string = '';
+    }
+
+input-display.component.html
+ 
+<div class="card">
+  <h2>Input Display Component (Interactive)</h2>
+
+  <!-- two-way binding -->
+  <label for="userInput">Type something:</label>
+  <input id="userInput" type="text" [(ngModel)]="inputData" placeholder="Enter text here" />
+
+  <p class="output"><strong>Output:</strong> {{ inputData || '(nothing yet)' }}</p>
+</div>

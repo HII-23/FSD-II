@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AngularJS Game List</title>
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+</head>
+
+<body ng-app="gameApp" ng-init="games = ['Soccer', 'Basketball', 'Tennis', 'Cricket',
+'Football']">
+    <div ng-controller="gameController">
+        <!-- Displaying the List of Games using ng-bind -->
+        <h3 ng-bind="'Games List'"></h3>
+        <!-- Button to trigger the display of games -->
+        <button ng-click="showGames = !showGames">
+            Click to Display Games
+        </button>
+        <!-- Display the games list when the button is clicked -->
+        <ul ng-show="showGames">
+            <li ng-repeat="game in games">{{ game }}</li>
+        </ul>
+    </div>
+    <script>
+        // Define AngularJS Application and Controller
+        var app = angular.module('gameApp', []);
+        app.controller('gameController', function ($scope) {
+            // ng-init is used in the HTML itself to initialize the games array
+            // ng-click logic is used to toggle the showGames boolean value
+            $scope.showGames = false; // This will hide the list initially
+        });
+    </script>
+</body>
+
+</html>
